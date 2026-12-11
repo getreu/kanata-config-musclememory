@@ -189,10 +189,13 @@
   ;; verified with kanata_simulated_input, and independent of
   ;; chords-v2-min-idle. See the note there.
   ralt (tap-hold $repress-time $hold-thumb bspc (layer-while-held navigation))
-  ;; Compose key: plain compose on the base layer, back to base on all
-  ;; others. v1.7.0 dropped the double-tap numpad lock (the lalt+s /
-  ;; ralt+l chords toggle the numpad instead).
-  comp menu
+  ;; Compose key: on the base layer tap = compose (`menu`, sent on
+  ;; release), hold = numpad while held; tap-hold-press also selects the
+  ;; hold as soon as another key is pressed, so compose + j gives kp4
+  ;; (mirrors QMK's LT(_L2, KC_APP) + HOLD_ON_OTHER_KEY_PRESS, 350 ms).
+  ;; Back to base on all other layers (comp2). v1.7.0 dropped the double-tap
+  ;; numpad lock (the lalt+s / ralt+l chords toggle the numpad instead).
+  comp (tap-hold-press 200 350 menu (layer-while-held numpad))
   comp2 (layer-switch base)
 
   ;; System layer access from fn layer
